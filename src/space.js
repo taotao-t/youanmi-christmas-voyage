@@ -36,6 +36,7 @@ function shader(fragment, uniforms = {}, options = {}) {
 
 function nebula() {
   return new T.ShaderMaterial({
+    uniforms: { polarTime: { value: 0 } },
     side: T.BackSide,
     depthWrite: false,
     toneMapped: false,
@@ -47,6 +48,7 @@ function nebula() {
       }`,
     fragmentShader: `
       varying vec3 direction;
+      uniform float polarTime;
       float randCell(vec3 p) {
         p=fract(p*.3183099+vec3(.13,.27,.39));
         p*=17.;
@@ -78,9 +80,20 @@ function nebula() {
         float veil=exp(-pow(lane*4.1,2.));
         float amber=pow(max(1e-5,(density-.19)*1.37),2.35)*veil*step(.19,density);
         float dark=1.-.50*smoothstep(.45,.72,noise(p*2.9-4.));
-        vec3 base=vec3(.00152,.00091,.00061);
+        vec3 base=vec3(.0014,.003,.010);
         vec3 dust=mix(vec3(.10,.051,.033),vec3(.17,.092,.052),warp*.52);
-        gl_FragColor=vec4(base+amber*dust*dark,1.);
+        // Two polar curtains in world space, with a sharper lower hem.
+        float u=dir.x+.32*dir.z;
+        float t=polarTime*.085;
+        float ripple=.024*sin(17.*u+t)+.009*sin(39.*u-1.4*t);
+        float y=dir.y-.155-.065*sin(6.*u+t)-ripple;
+        float h=y+.085+.04*sin(10.*u-t);
+        float rays=.6+.4*noise(vec3(220.*u+3.*t,dir.y*2.,5.));
+        float glow=smoothstep(-.021,.009,y)*exp(-max(0.,y)*13.);
+        float hem=smoothstep(-.008,.004,h)*exp(-max(0.,h)*25.);
+        vec3 mint=mix(vec3(.016,.36,.21),vec3(.08,.065,.32),smoothstep(.0,.14,y));
+        vec3 streamers=(glow*mint+hem*vec3(.012,.118,.145))*rays*(.44+.56*density);
+        gl_FragColor=vec4(base+amber*dust*dark*.55+streamers,1.);
         #include <colorspace_fragment>
       }`,
   });
@@ -263,6 +276,7 @@ export async function makeSpace(scene) {
       for (const layer of airLayers) layer.visible = !on;
     },
     update(time) {
+      sky.material.uniforms.polarTime.value = time;
       surface.rotation.set(0.05, 0.62 + time * 0.0017, -0.23);
       clouds.rotation.copy(surface.rotation);
       offset.value = time * 0.00028;
