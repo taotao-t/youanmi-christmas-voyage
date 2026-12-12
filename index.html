@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#080b11" />
-    <meta name="description" content="在幽安迷号打开圣诞礼盒，穿过舷窗寻找深空里的圣诞节。" />
+    <meta name="theme-color" content="#071823" />
+    <meta name="description" content="搭乘 yntaotao 号，在暖光中拆开礼物，穿过舷窗，看极光掠过地球。" />
     <link rel="icon" href="data:," />
-    <title>幽安迷 · 圣诞深空号</title>
+    <title>yntaotao 号 · 极光冬夜</title>
     <style>
       html, body { margin: 0; width: 100%; height: 100%; background: #080b11; color: #f9ebd9; }
       #experience { position: fixed; inset: 0; background: #080b11; }
@@ -72,10 +72,34 @@
       }
       @media (orientation:landscape) and (min-width:600px) and (max-height:520px) { #experience #piloting { --raise:var(--bottom); } }
       @media (pointer:coarse) { #experience #roam {display:none} }
+
+      /* Aurora Night · yntaotao 07 */
+      #experience #welcome-screen {
+        background: radial-gradient(ellipse at 22% 5%,#1d837863,transparent 54%),radial-gradient(ellipse at 84% 29%,#5046ad52,transparent 52%),linear-gradient(#03101bbc,#020b15e8);
+        isolation:isolate;
+      }
+      #welcome-screen::before,#welcome-screen::after {content:''; position:absolute; inset:0; pointer-events:none; z-index:-1}
+      #welcome-screen::before {background:radial-gradient(ellipse 64% 48% at 28% -10%,transparent 58%,#63ffd248 72%,transparent 83%),radial-gradient(ellipse 57% 55% at 85% 100%,transparent 42%,#45bdb329 64%,transparent 80%); filter:blur(13px)}
+      #welcome-screen::after {background-image:radial-gradient(1px 1px at 16px 14px,#fff9,transparent),radial-gradient(1.5px 1.5px at 79px 47px,#ffc,transparent),radial-gradient(1px 1px at 41px 83px,#9ef,transparent);background-size:121px 123px,231px 199px,163px 181px}
+      #welcome-screen .welcome-card {background:linear-gradient(150deg,#102930f5,#09131ef5 45%,#121726f7);border-color:#9afad350;box-shadow:0 30px 110px #020813bc,inset 0 1px #dcfff629}
+      #experience .welcome-emblem {color:#ffe0a6;border-color:#96ffe378;box-shadow:0 0 28px #64ffe333;}
+      #experience :is(.welcome-overline,.mission,.mark,#welcome-ship-name,#touch-guide b,.welcome-control kbd) {color:#97f6d6}
+      #welcome-title {overflow-wrap:anywhere}
+      #experience .welcome-control {border-color:#8ee4d22b;background:#87e1da08}
+      #experience :is(.welcome-footnote,.welcome-control small,.welcome-intro,.welcome-personalize) {color:#b2cbd0}
+      #experience #enter-ship {background:linear-gradient(108deg,#89ecd2,#c8f4dc 58%,#ffdfa5);color:#08272a;border-color:#dcffec;box-shadow:0 4px 26px #62facc28}
+      #experience #enter-ship span {color:#26655c}
+      #experience :is(.console,.customizer,.toolbar button,#customizer-toggle,#tools-menu) {border-color:#9ae6d64d;background-color:#061921d9}
+      #experience :is(.toolbar,.actions) button:is(:hover,[aria-pressed=true]) {border-color:#a0f9db99;background:#195449d9}
+      #experience .status-dot {background:#87ffdc;box-shadow:0 0 12px #71ffdccc}
+      #experience #stick {border-color:#a0f2d8a6;background:radial-gradient(#0f352e55,#0b19259c)}
+      #experience #stick i {background:linear-gradient(140deg,#b5ffedb0,#5bcdae80);border-color:#d7fff3b3}
+      @media(max-width:380px){#experience h1{font-size:12px;letter-spacing:0} #experience .identity{margin-right:147px}}
+      @media(max-width:350px){#experience h1 span:nth-child(2),#experience .voyage-subtitle{display:none}}
     </style>
   </head>
   <body>
-    <main id="experience" data-entered="false" aria-label="幽安迷圣诞深空号">
+    <main id="experience" data-entered="false" aria-label="yntaotao 号 · 极光冬夜">
       <div id="viewport"></div>
       <div class="vignette" aria-hidden="true"></div>
       <div id="safe" class="safe-frame" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -88,10 +112,10 @@
         </video>
       </div>
       <button id="customizer-toggle" class="customizer-toggle" type="button" aria-expanded="false" aria-controls="customizer">✦ 控制台</button>
-      <aside id="customizer" class="customizer" aria-label="圣诞体验中控台" hidden>
-        <div class="customizer-heading"><div><small>PERSONALIZE</small><strong>圣诞体验中控台</strong></div><button id="customizer-close" class="icon-button" type="button" aria-label="收起控制台">×</button></div>
+      <aside id="customizer" class="customizer" aria-label="飞船控制台" hidden>
+        <div class="customizer-heading"><div><small>PERSONALIZE</small><strong>飞船控制台</strong></div><button id="customizer-close" class="icon-button" type="button" aria-label="收起控制台">×</button></div>
         <section class="personalization-fields" aria-label="专属设置">
-          <label class="letter-field">飞船昵称<input id="ship-name-input" type="text" maxlength="24" value="幽安迷" placeholder="给飞船起个名字"></label>
+          <label class="letter-field">飞船昵称<input id="ship-name-input" type="text" maxlength="24" value="yntaotao" placeholder="给飞船起个名字"></label>
           <label class="letter-field">在一起的起始日<input id="anniversary-date" type="date"></label>
         </section>
         <label class="upload-control">添加照片 <span>糖珠会按照片数量依次展示</span><input id="photo-upload" type="file" accept="image/*" multiple></label>
@@ -100,23 +124,23 @@
         <div id="music-name" class="music-name">当前：内置圣诞旋律</div>
         <section class="letter-editor" aria-label="编辑床头信纸">
           <strong>编辑信纸文字</strong>
-          <label class="letter-field">标题<input id="envelope-title" type="text" maxlength="36" value="Merry Christmas"></label>
-          <label class="letter-field"><span class="message-label">内容<button id="generate-envelope-message" class="text-button" type="button">✦ 随机生成</button></span><textarea id="envelope-message" rows="3" maxlength="40">谢谢你把平常的日子变成我最珍藏的回忆。往后的冬天，我还想和你一起慢慢走过。</textarea></label>
-          <label class="letter-field">署名<input id="envelope-signature" type="text" maxlength="44" value="— from the Youanmi crew"></label>
+          <label class="letter-field">标题<input id="envelope-title" type="text" maxlength="36" value="寄自极光冬夜"></label>
+          <label class="letter-field"><span class="message-label">内容<button id="generate-envelope-message" class="text-button" type="button">✦ 随机生成</button></span><textarea id="envelope-message" rows="3" maxlength="40">我把舷窗边的位置留给了你。等地球转到眼前，我们一起看极光。</textarea></label>
+          <label class="letter-field">署名<input id="envelope-signature" type="text" maxlength="44" value="— yntaotao"></label>
           <span class="letter-help">掀开被角后，点击露出的信封即可查看</span>
         </section>
         <section class="letter-editor" aria-label="编辑抽屉回忆卡">
           <strong>编辑抽屉照片配文</strong>
-          <label class="letter-field">标题<input id="memory-title" type="text" maxlength="36" value="我们的故事"></label>
-          <label class="letter-field"><span class="message-label">配文<button id="generate-memory-message" class="text-button" type="button">✦ 随机生成</button></span><textarea id="memory-message" rows="3" maxlength="40">遇见你以后，连星星都像是在为我们的故事闪烁。</textarea></label>
-          <label class="letter-field">署名<input id="memory-signature" type="text" maxlength="44" value="永远在你身边"></label>
+          <label class="letter-field">标题<input id="memory-title" type="text" maxlength="36" value="舷窗边的合影"></label>
+          <label class="letter-field"><span class="message-label">配文<button id="generate-memory-message" class="text-button" type="button">✦ 随机生成</button></span><textarea id="memory-message" rows="3" maxlength="40">拍下这一刻时，地球刚好从你肩旁升起。</textarea></label>
+          <label class="letter-field">署名<input id="memory-signature" type="text" maxlength="44" value="yntaotao · 航行日志 07"></label>
           <span class="letter-help">打开最上层抽屉后，点击照片查看这张回忆卡</span>
         </section>
       </aside>
       <div id="letter-viewer" class="letter-viewer" role="dialog" aria-modal="true" aria-labelledby="letter-view-title" hidden>
         <article class="letter-paper">
           <button id="letter-close" class="letter-close" type="button" aria-label="关闭信纸">×</button>
-          <small id="letter-view-kicker">一封来自圣诞舱的信</small>
+          <small id="letter-view-kicker">一封来自极光舱的信</small>
           <img id="letter-view-photo" class="letter-view-photo" alt="你们的珍藏照片" hidden>
           <h2 id="letter-view-title"></h2>
           <p id="letter-view-message"></p>
@@ -128,8 +152,8 @@
         <div class="identity">
           <span class="mark" aria-hidden="true">✧</span>
           <div>
-            <div class="mission"><span id="ship-name-english">YOUANMI</span> / CHRISTMAS VOYAGE</div>
-            <h1><span id="ship-name-display">幽安迷</span><span> · </span>圣诞深空号</h1>
+            <div class="mission"><span id="ship-name-english">YNTAOTAO</span> / AURORA NIGHT</div>
+            <h1><span id="ship-name-display">yntaotao</span><span> · </span><span class="voyage-subtitle">极光冬夜</span></h1>
             <div id="relationship-days" class="relationship-days" hidden></div>
           </div>
         </div>
@@ -153,7 +177,7 @@
       </header>
       <footer class="console hud">
         <div class="status">
-          <span class="status-dot"></span><span id="status" aria-live="polite">圣诞舱</span
+          <span class="status-dot"></span><span id="status" aria-live="polite">极光舱</span
           ><span class="status-divider"></span><span id="hint">点选舱内物件</span>
         </div>
         <div class="actions" aria-label="飞船控制">
@@ -176,14 +200,14 @@
         <progress id="timeline" max="22" value="0" hidden aria-label="导演演示进度"></progress>
       </footer>
       <button id="restore" aria-label="恢复界面" title="恢复界面 (H)" hidden></button>
-      <div id="loading" class="loading" role="status" hidden><span>✧</span> 正在点亮圣诞舱</div>
+      <div id="loading" class="loading" role="status" hidden><span>✧</span> 正在点亮极光舱</div>
       <section id="welcome-screen" class="welcome-screen" data-state="open" aria-labelledby="welcome-title">
         <div class="welcome-card">
           <div class="welcome-emblem" aria-hidden="true">✧</div>
-          <p class="welcome-overline">YOUANMI / CHRISTMAS VOYAGE</p>
-          <p class="welcome-kicker">一段属于你们的深空旅程</p>
-          <h2 id="welcome-title">欢迎登上 <span id="welcome-ship-name">幽安迷</span></h2>
-          <p class="welcome-intro">这里收藏着圣诞、星光与彼此的回忆。先了解几个简单操作，再一起启程。</p>
+          <p class="welcome-overline">YNTAOTAO / AURORA NIGHT</p>
+          <p class="welcome-kicker">第 07 次航行 · 地球上空</p>
+          <h2 id="welcome-title"><span id="welcome-ship-name">yntaotao</span> 号 · 极光冬夜</h2>
+          <p class="welcome-intro">舷窗外，极光正掠过地球。树下有礼物，枕边有一封给你的信。</p>
           <div id="touch-guide">
             <div><b>左手摇杆</b>移动，推至外圈快走</div>
             <div><b>右手滑动</b>转动视角，轻点物件互动</div>
@@ -195,13 +219,13 @@
             <div class="welcome-control"><kbd>W A S D</kbd><span><strong>舱内移动</strong><small>前后左右漫步；右键拖动环顾</small></span></div>
             <div class="welcome-control"><kbd>Space</kbd><span><strong>拆开礼盒</strong><small>打开礼物，看看藏着什么惊喜</small></span></div>
             <div class="welcome-control"><kbd>G</kbd><span><strong>失重模式</strong><small>让礼物与糖珠漂浮起来</small></span></div>
-            <div class="welcome-control"><kbd>V</kbd><span><strong>穿越舷窗</strong><small>在圣诞舱与深空之间往返</small></span></div>
+            <div class="welcome-control"><kbd>V</kbd><span><strong>穿越舷窗</strong><small>在极光舱与深空之间往返</small></span></div>
             <div class="welcome-control"><kbd>N</kbd><span><strong>跨年倒计时</strong><small>在舷窗播放跨年倒计时</small></span></div>
             <div class="welcome-control"><kbd>H</kbd><span><strong>隐藏 / 恢复界面</strong><small>收起或重新显示飞船操作界面</small></span></div>
             <div class="welcome-control"><kbd>点击</kbd><span><strong>探索舱内物件</strong><small>打开抽屉与信封、播放黑胶、查看头盔视频</small></span></div>
           </div>
           <p class="welcome-personalize">打开右上角控制台，可添加你们的照片与音乐，编辑飞船昵称、纪念日和回忆文字。</p>
-          <button id="enter-ship" class="enter-ship" type="button" disabled><span aria-hidden="true">✧</span> 进入飞船 <span aria-hidden="true">✧</span></button>
+          <button id="enter-ship" class="enter-ship" type="button" disabled><span aria-hidden="true">✧</span> 登上飞船 <span aria-hidden="true">✧</span></button>
           <p id="welcome-footnote" class="welcome-footnote">建议戴上耳机 · 按 Esc 退出沉浸漫游</p>
         </div>
       </section>
