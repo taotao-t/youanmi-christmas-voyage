@@ -79,7 +79,7 @@ async function run() {
   renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = T.SRGBColorSpace;
   mount.append(renderer.domElement);
-  renderer.domElement.setAttribute('aria-label', '可交互的圣诞飞船船舱');
+  renderer.domElement.setAttribute('aria-label', '可交互的极光冬夜飞船船舱');
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(57, 1, 0.085, 1300);
   const envgen = new T.PMREMGenerator(renderer);
@@ -115,7 +115,8 @@ async function run() {
   const shipNameInput = dom('ship-name-input');
   const anniversaryInput = dom('anniversary-date');
   if (typeof savedPersonalization.shipName === 'string') {
-    shipNameInput.value = savedPersonalization.shipName === '阿尔忒弥斯' ? '幽安迷' : savedPersonalization.shipName;
+    shipNameInput.value = ['阿尔忒弥斯', '幽安迷', ''].includes(savedPersonalization.shipName.trim())
+      ? 'yntaotao' : savedPersonalization.shipName;
   }
   if (typeof savedPersonalization.anniversary === 'string') anniversaryInput.value = savedPersonalization.anniversary;
   function savePersonalization() {
@@ -198,13 +199,14 @@ async function run() {
       ? `相伴第 ${dayDelta + 1} 天`
       : `距离你们的纪念日还有 ${Math.abs(dayDelta)} 天`;
   }
-  function updateShipName() {
-    const name = shipNameInput.value.trim() || '幽安迷';
+  function updateShipName(event) {
+    const name = shipNameInput.value.trim() || 'yntaotao';
     shipNameDisplay.textContent = name;
     welcomeShipName.textContent = name;
-    document.title = `${name} · 圣诞深空号`;
+    dom('ship-name-english').textContent = name.toUpperCase();
+    document.title = name + ' 号 · 极光冬夜';
     updateRelationshipDays();
-    savePersonalization();
+    if (event) savePersonalization();
   }
   shipNameInput.addEventListener('input', updateShipName);
   anniversaryInput.addEventListener('input', () => {
@@ -315,16 +317,16 @@ async function run() {
     '这一刻很美，而你让它变成了值得珍藏的回忆。',
     '愿未来的每一次回望，都能看见我们并肩的样子。',
   ];
-  if (typeof savedPersonalization.envelopeTitle === 'string') envelopeTitle.value = savedPersonalization.envelopeTitle;
+  if (typeof savedPersonalization.envelopeTitle === 'string' && savedPersonalization.envelopeTitle !== 'Merry Christmas') envelopeTitle.value = savedPersonalization.envelopeTitle;
   if (typeof savedPersonalization.envelopeMessage === 'string') envelopeMessage.value = savedPersonalization.envelopeMessage;
-  else envelopeMessage.value = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
-  if (typeof savedPersonalization.envelopeSignature === 'string') envelopeSignature.value = savedPersonalization.envelopeSignature;
+
+  if (typeof savedPersonalization.envelopeSignature === 'string' && savedPersonalization.envelopeSignature !== '— from the Youanmi crew') envelopeSignature.value = savedPersonalization.envelopeSignature;
   const memoryTitle = dom('memory-title');
   const memoryMessage = dom('memory-message');
   const memorySignature = dom('memory-signature');
   if (typeof savedPersonalization.memoryTitle === 'string') memoryTitle.value = savedPersonalization.memoryTitle;
   if (typeof savedPersonalization.memoryMessage === 'string') memoryMessage.value = savedPersonalization.memoryMessage;
-  else memoryMessage.value = memoryMessages[Math.floor(Math.random() * memoryMessages.length)];
+
   if (typeof savedPersonalization.memorySignature === 'string') memorySignature.value = savedPersonalization.memorySignature;
   const letterViewTitle = dom('letter-view-title');
   const letterViewMessage = dom('letter-view-message');
@@ -379,7 +381,7 @@ async function run() {
     flight.clearKeys();
     if (fromDrawer) updateMemoryCard();
     else updateEnvelope();
-    letterViewKicker.textContent = fromDrawer ? '一张珍藏的回忆' : '一封来自圣诞舱的信';
+    letterViewKicker.textContent = fromDrawer ? '一张珍藏的回忆' : '一封来自极光舱的信';
     letterViewPhoto.hidden = !memoryPhoto;
     letterViewPhoto.src = memoryPhoto?.url ?? '';
     letterViewPhoto.alt = memoryPhoto ? `回忆照片：${memoryPhoto.file.name}` : '';
@@ -1017,7 +1019,7 @@ async function run() {
               ? '深空绕飞'
               : zero
                 ? '失重模式'
-                : '圣诞舱';
+                : '极光舱';
     const hint = wire
       ? 'E 切回成片'
       : mode === 'space'
@@ -1313,6 +1315,6 @@ run().catch((error) => {
   console.error(error);
   welcomeScreen.hidden = true;
   loading.hidden = false;
-  loading.textContent = '圣诞舱启动失败，请使用支持 WebGL 2 的浏览器并刷新。';
+  loading.textContent = '极光舱启动失败，请使用支持 WebGL 2 的浏览器并刷新。';
   root.dataset.ready = 'error';
 });
