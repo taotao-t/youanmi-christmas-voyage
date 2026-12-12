@@ -12,10 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm ci
@@ -25,7 +25,11 @@ jobs:
           test -s dist/index.html
           test -s dist/splats/woobles.spz
           test -s dist/helmet-video.mp4
-          test "$(find dist/models -type f -name '*.glb' -size +0c | wc -l)" -ge 6
+          for asset in public/models/*.glb public/splats/*.spz public/helmet-video.mp4 public/new-year-effects.html; do
+            test -s "$asset"
+            cmp "$asset" "dist/${asset#public/}"
+            echo "Verified $asset"
+          done
           du -sh dist
       - uses: actions/upload-pages-artifact@v3
         with:
