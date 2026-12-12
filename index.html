@@ -12,6 +12,66 @@
       #experience { position: fixed; inset: 0; background: #080b11; }
       #welcome-screen { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: #080b11; }
       #welcome-screen[hidden], #loading[hidden] { display: none !important; }
+    
+      /* Compact flight deck for phones, tablets and narrow desktop windows. */
+      #piloting, #touch-guide, #tools-menu { display: none; }
+      #experience { --top: max(10px,env(safe-area-inset-top)); --bottom: max(10px,env(safe-area-inset-bottom)); --left: max(12px,env(safe-area-inset-left)); --right: max(12px,env(safe-area-inset-right)); }
+      #experience .letter-paper { max-height: 88dvh; overflow: auto; }
+      #experience .welcome-screen { min-height: 0; grid-template-rows: minmax(0,1fr); }
+      #experience .welcome-card { max-height: 100%; overscroll-behavior: contain; }
+      @media (any-pointer:coarse), (max-width:900px), (max-height:520px) {
+        #experience .masthead { inset: var(--top) var(--right) auto var(--left); gap: 4px; flex-wrap: nowrap; align-items:center; height:42px; }
+        #experience .identity { min-width:0; flex:1; margin-right:158px; gap:6px; }
+        #experience .identity div { min-width:0; }
+        #experience .mission, #experience .mark, #experience .status-divider, #experience .actions kbd, #experience .toolbar kbd, #experience #hint { display:none; }
+        #experience h1, #relationship-days { font-size:14px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+        #experience #relationship-days { font-size:10px; }
+        #experience #customizer-toggle, #tools-menu { position:absolute; top:var(--top); right:var(--right); min-height:42px; padding:0 10px; font-size:13px; z-index:5; }
+        #experience #customizer-toggle { right:calc(var(--right) + 66px); }
+        #experience #tools-menu { display:flex; width:58px; }
+        #experience .toolbar { display:none; position:absolute; top:50px; right:0; padding:7px; border:1px solid #e8bf8644; background:#100f15ef; border-radius:15px; max-height:calc(100dvh - var(--top) - var(--bottom) - 56px); overflow:auto; width: min(280px,85vw); z-index:7; }
+        #experience[data-tools] .toolbar { display:grid; grid-template-columns:1fr 1fr; }
+        #experience[data-tools] .masthead { z-index:7; }
+        #experience .toolbar button { min-height:44px; font-size:12px; padding:0 5px; }
+        #experience .toolbar .glyph {display:none}
+        #experience #customizer { inset:calc(var(--top) + 50px) var(--right) auto auto; width:min(354px,calc(100vw - var(--left) - var(--right))); max-height:calc(100dvh - var(--top) - var(--bottom) - 50px); overscroll-behavior:contain; }
+        #experience #customizer :is(input,textarea) { font-size:16px; }
+        #experience .console { bottom:var(--bottom); padding:5px; max-width:calc(100% - var(--left) - var(--right)); }
+        #experience .status { min-height:18px; padding:0 2px 3px; font-size:11px; }
+        #experience .actions { gap:3px; }
+        #experience .actions button { min-width:42px; min-height:44px; font-size:13px; padding:0 clamp(6px,2vw,13px); gap:4px; }
+        #experience #restore { opacity:.85; border:1px solid #ffd8a755; bottom:var(--bottom); right:var(--right); background:#140e0caf; font-size:12px; }
+        #restore:after { content:'显示'; }
+        #experience:has(#restore:not([hidden])) #customizer-toggle { display:none; }
+        #experience[data-entered=true]:not([data-director]) #piloting { display:block; }
+        #piloting { --raise:calc(var(--bottom) + 88px); position:absolute; inset:0; pointer-events:none; }
+        #piloting :is(button,#stick) { pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+        #stick { position:absolute; left:var(--left); bottom:var(--raise); width:108px; height:108px; border-radius:50%; background:radial-gradient(#24191545,#1e151685); border:1px solid #ffe4b86e; box-shadow:inset 0 0 0 7px #ffe2b009,0 3px 15px #10081133; }
+        #stick i { position:absolute; inset:30%; border-radius:50%; background:linear-gradient(145deg,#ffe4bfb0,#edaa6466); border:1px solid #fff0ca9e; box-shadow:0 4px 12px #130c1099; }
+        #stick b { position:absolute; top:50%; left:50%; width:4px; height:4px; margin:-2px; border-radius:50%; background:#ffdfaf; box-shadow:0 -43px,0 43px,-43px 0,43px 0; color:#ffdfaf; }
+        #altitude { position:absolute; bottom:var(--raise); right:var(--right); display:grid; gap:8px; }
+        #altitude button { min-height:48px; min-width:48px; padding:0; border-radius:50%; background:#1d1615a6; color:#ffe0ae; }
+        #altitude button:active { background:#966130; }
+        #experience[data-mode=space] #duck, #experience:not([data-mode=space]) [data-rise], #experience[data-director] #piloting { display:none; }
+        #experience .welcome-card { padding:22px 16px; }
+        #experience .welcome-emblem { width:46px; height:46px; font-size:26px; margin:0 auto 12px; }
+        #experience .welcome-intro { display:none; }
+        #experience .welcome-card h2 { font-size:clamp(21px,6vw,30px); margin-bottom:16px; }
+        #experience .welcome-controls { display:none; }
+        #experience #touch-guide { display:grid; text-align:left; font-size:13px; line-height:1.6; color:#ead8c2; border-block:1px solid #efc49233; padding:10px 0; gap:8px; }
+        #touch-guide b { color:#ffce8c; font-weight:500; margin-right:12px; }
+        #experience .welcome-personalize { margin:12px 0; }
+        #experience #enter-ship { min-height:46px; }
+      }
+      @media (max-width:380px), (max-height:520px) { #experience .actions button > :is(.gift-icon,.glyph,.window-icon) {display:none} }
+      @media (max-height:520px) {
+        #experience .welcome-card { padding:12px 16px; }
+        #experience :is(.welcome-emblem,.welcome-kicker,.welcome-overline,.welcome-personalize,.welcome-footnote,.status) {display:none}
+        #experience .welcome-card h2 {font-size:21px; margin-bottom:8px}
+        #experience #touch-guide { grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:10px; font-size:12px; }
+      }
+      @media (orientation:landscape) and (min-width:600px) and (max-height:520px) { #experience #piloting { --raise:var(--bottom); } }
+      @media (pointer:coarse) { #experience #roam {display:none} }
     </style>
   </head>
   <body>
@@ -73,7 +133,7 @@
             <div id="relationship-days" class="relationship-days" hidden></div>
           </div>
         </div>
-        <div class="toolbar">
+        <div class="toolbar" id="ship-tools">
           <button id="director" title="播放 22 秒自动导演演示" aria-pressed="false">
             <span class="glyph" aria-hidden="true">▷</span><span>9:16 导演演示</span>
           </button>
@@ -124,6 +184,12 @@
           <p class="welcome-kicker">一段属于你们的深空旅程</p>
           <h2 id="welcome-title">欢迎登上 <span id="welcome-ship-name">幽安迷</span></h2>
           <p class="welcome-intro">这里收藏着圣诞、星光与彼此的回忆。先了解几个简单操作，再一起启程。</p>
+          <div id="touch-guide">
+            <div><b>左手摇杆</b>移动，推至外圈快走</div>
+            <div><b>右手滑动</b>转动视角，轻点物件互动</div>
+            <div><b>底部操作</b>拆礼盒、开失重、穿窗往返</div>
+            <div><b>深空飞行</b>摇杆飞行，按住右侧键升降</div>
+          </div>
           <div class="welcome-controls" aria-label="飞船交互说明">
             <div class="welcome-control"><kbd>F</kbd><span><strong>沉浸漫游</strong><small>进入或退出第一人称漫游</small></span></div>
             <div class="welcome-control"><kbd>W A S D</kbd><span><strong>舱内移动</strong><small>前后左右漫步；右键拖动环顾</small></span></div>
@@ -139,7 +205,107 @@
           <p id="welcome-footnote" class="welcome-footnote">建议戴上耳机 · 按 Esc 退出沉浸漫游</p>
         </div>
       </section>
+      <button class="hud" type="button" id="tools-menu" aria-controls="ship-tools" aria-expanded="false">更多</button>
+      <div class="hud" id="piloting">
+        <div id="stick" role="group" aria-label="移动摇杆，推至外圈快走"><i></i><b></b></div>
+        <div id="altitude">
+          <button type="button" id="duck">蹲起</button>
+          <button type="button" data-rise="KeyQ">上升</button>
+          <button type="button" data-rise="KeyZ">下降</button>
+        </div>
+      </div>
     </main>
+    <script>
+      (() => {
+        const id = name => document.getElementById(name);
+        const root = id('experience'), stick = id('stick'), menu = id('tools-menu');
+        const compact = matchMedia('(any-pointer:coarse), (max-width:900px), (max-height:520px)');
+        const foot = id('welcome-footnote'), desktopText = foot.textContent;
+        function instructions() {
+          if (!id('enter-ship').disabled || !root.dataset.entered || root.dataset.entered === 'false') {
+            foot.textContent = compact.matches ? '建议戴上耳机 · 横屏视野更宽' : desktopText;
+          }
+        }
+        instructions();
+        compact.addEventListener('change', instructions);
+        function expand(on) {
+          root.toggleAttribute('data-tools', on);
+          menu.setAttribute('aria-expanded', String(on));
+          menu.textContent = on ? '收起' : '更多';
+        }
+        menu.onclick = () => {
+          if (!id('customizer').hidden) id('customizer-close').click();
+          expand(!root.hasAttribute('data-tools'));
+        };
+        document.addEventListener('pointerdown', e => {
+          if (!e.target.closest('#tools-menu,#ship-tools')) expand(false);
+        }, true);
+        id('ship-tools').addEventListener('click', () => expand(false));
+        // Reuse the flight controller, including its collision handling and inertia.
+        function signal(code, pressed) {
+          document.dispatchEvent(new KeyboardEvent(pressed ? 'keydown' : 'keyup', {
+            code, bubbles:true, cancelable:true
+          }));
+        }
+        const fingers = new Map();
+        let held = new Set();
+        function sync() {
+          const next = new Set([...fingers.values()].flatMap(f => f.keys));
+          for (const key of held) if (!next.has(key)) signal(key, false);
+          for (const key of next) if (!held.has(key)) signal(key, true);
+          held = next;
+        }
+        function move(e) {
+          const finger = fingers.get(e.pointerId);
+          if (!finger || finger.element !== stick) return;
+          const rect = stick.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          const r = Math.hypot(x,y), scale = 32 / Math.max(32,r);
+          stick.firstElementChild.style.transform = 'translate(' + x*scale + 'px,' + y*scale + 'px)';
+          const keys = [];
+          if (r > 9) {
+            if (Math.abs(x) > r*.38) keys.push(x>0 ? 'ArrowRight' : 'ArrowLeft');
+            if (Math.abs(y) > r*.38) keys.push(y>0 ? 'ArrowDown' : 'ArrowUp');
+            if (r>44) keys.push('ShiftLeft');
+          }
+          finger.keys = keys;
+          sync();
+        }
+        function release(e) {
+          const f = fingers.get(e.pointerId);
+          if (!f) return;
+          if (f.element === stick) stick.firstElementChild.style.transform = '';
+          fingers.delete(e.pointerId);
+          sync();
+        }
+        function stop() {
+          for (const pointerId of fingers.keys()) release({pointerId});
+        }
+        for (const element of [stick,...document.querySelectorAll('[data-rise]')]) {
+          element.onpointerdown = e => {
+            if (e.button !== 0 || [...fingers.values()].some(f=>f.element===element)) return;
+            e.preventDefault();
+            element.setPointerCapture(e.pointerId);
+            fingers.set(e.pointerId,{element,keys:element===stick ? [] : [element.dataset.rise]});
+            if (element === stick) move(e); else sync();
+          };
+          element.onpointermove = move;
+          element.onpointerup = element.onpointercancel = element.onlostpointercapture = release;
+          element.oncontextmenu = e => e.preventDefault();
+        }
+        id('duck').onclick = () => {signal('KeyC',true); signal('KeyC',false);};
+        window.addEventListener('blur', stop);
+        window.addEventListener('pagehide', stop);
+        document.addEventListener('visibilitychange', stop);
+        window.addEventListener('resize', () => {stop(); expand(false);});
+        const watch = new MutationObserver(stop);
+        watch.observe(root,{attributes:true,attributeFilter:['data-mode','data-director']});
+        for (const name of ['customizer','letter-viewer','helmet-video-overlay','piloting']) {
+          watch.observe(id(name),{attributes:true,attributeFilter:['hidden']});
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
