@@ -19,7 +19,7 @@
       #experience .letter-paper { max-height: 88dvh; overflow: auto; }
       #experience .welcome-screen { min-height: 0; grid-template-rows: minmax(0,1fr); }
       #experience .welcome-card { max-height: 100%; overscroll-behavior: contain; }
-      @media (any-pointer:coarse), (max-width:900px), (max-height:520px) {
+      @media (pointer:coarse), (max-width:900px), (max-height:520px) {
         #experience .masthead { inset: var(--top) var(--right) auto var(--left); gap: 4px; flex-wrap: nowrap; align-items:center; height:42px; }
         #experience .identity { min-width:0; flex:1; margin-right:158px; gap:6px; }
         #experience .identity div { min-width:0; }
@@ -219,7 +219,7 @@
       (() => {
         const id = name => document.getElementById(name);
         const root = id('experience'), stick = id('stick'), menu = id('tools-menu');
-        const compact = matchMedia('(any-pointer:coarse), (max-width:900px), (max-height:520px)');
+        const compact = matchMedia('(pointer:coarse), (max-width:900px), (max-height:520px)');
         const foot = id('welcome-footnote'), desktopText = foot.textContent;
         function instructions() {
           if (!id('enter-ship').disabled || !root.dataset.entered || root.dataset.entered === 'false') {
